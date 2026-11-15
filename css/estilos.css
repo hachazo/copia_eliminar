@@ -1,0 +1,541 @@
+/* ==========================================================================
+   Adivine el número — hoja de estilos propia (CSS3, sin librerías externas)
+   Alumno: Williams · UNPSJB · Laboratorio de Programación y Lenguajes
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Variables y reset
+   -------------------------------------------------------------------------- */
+:root {
+    --color-primario: #1f5f8b;
+    --color-primario-oscuro: #164863;
+    --color-primario-claro: #e8f1f7;
+    --color-fondo: #f4f6f8;
+    --color-fondo-tarjeta: #ffffff;
+    --color-texto: #22303c;
+    --color-texto-suave: #5b6b7a;
+    --color-borde: #d8dfe6;
+    --color-exito: #1f7a4d;
+    --color-exito-fondo: #e3f4ea;
+    --color-error: #a52a2a;
+    --color-error-fondo: #fbe6e6;
+    --color-info: #1f5f8b;
+    --color-info-fondo: #e8f1f7;
+    --radio: 10px;
+    --sombra: 0 2px 10px rgba(0, 0, 0, .08);
+    --ancho-maximo: 1080px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    font-size: 16px;
+    line-height: 1.55;
+}
+
+h1, h2, h3 {
+    line-height: 1.25;
+    margin: 0 0 .6rem;
+}
+
+p {
+    margin: 0 0 .8rem;
+}
+
+a {
+    color: var(--color-primario);
+}
+
+a:hover {
+    color: var(--color-primario-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   2. Estructura general
+   -------------------------------------------------------------------------- */
+.contenedor {
+    width: 100%;
+    max-width: var(--ancho-maximo);
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+.cabecera {
+    background-color: var(--color-primario);
+    color: #fff;
+    box-shadow: var(--sombra);
+}
+
+.cabecera-contenido {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem;
+    padding-top: .8rem;
+    padding-bottom: .8rem;
+}
+
+.marca {
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: 700;
+    text-decoration: none;
+    margin-right: auto;
+}
+
+.navegacion {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.navegacion a {
+    color: #eaf3f9;
+    text-decoration: none;
+    padding: .25rem 0;
+    border-bottom: 2px solid transparent;
+}
+
+.navegacion a:hover {
+    color: #fff;
+    border-bottom-color: #fff;
+}
+
+.usuario-actual {
+    background-color: rgba(255, 255, 255, .15);
+    border-radius: 999px;
+    padding: .2rem .8rem;
+    font-size: .9rem;
+}
+
+main.contenedor {
+    padding-top: 1.8rem;
+    padding-bottom: 2.5rem;
+    min-height: 70vh;
+}
+
+.pie {
+    background-color: #22303c;
+    color: #cfd8e0;
+    padding: 1.2rem 0;
+    font-size: .9rem;
+}
+
+.pie p {
+    margin: 0;
+}
+
+.titulo-pagina {
+    font-size: 1.7rem;
+    color: var(--color-primario-oscuro);
+}
+
+.subtitulo {
+    color: var(--color-texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+/* --------------------------------------------------------------------------
+   3. Tarjetas y secciones
+   -------------------------------------------------------------------------- */
+.tarjeta {
+    background-color: var(--color-fondo-tarjeta);
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    box-shadow: var(--sombra);
+    padding: 1.4rem;
+    margin-bottom: 1.4rem;
+}
+
+.tarjeta h2 {
+    font-size: 1.2rem;
+    color: var(--color-primario-oscuro);
+    border-bottom: 1px solid var(--color-borde);
+    padding-bottom: .5rem;
+    margin-bottom: 1rem;
+}
+
+.tarjeta h3 {
+    font-size: 1.05rem;
+}
+
+.rejilla {
+    display: grid;
+    gap: 1.2rem;
+}
+
+.rejilla-2 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.rejilla-3 {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+}
+
+.columnas-juego {
+    display: grid;
+    gap: 1.2rem;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: start;
+}
+
+@media (max-width: 820px) {
+    .columnas-juego {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   4. Formularios
+   -------------------------------------------------------------------------- */
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: .3rem;
+}
+
+.campo input[type="text"],
+.campo input[type="email"],
+.campo input[type="password"],
+.campo input[type="date"],
+.campo input[type="number"],
+.campo select {
+    width: 100%;
+    padding: .6rem .7rem;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    font-size: 1rem;
+    font-family: inherit;
+    background-color: #fff;
+    color: var(--color-texto);
+}
+
+.campo input:focus,
+.campo select:focus {
+    outline: 2px solid var(--color-primario-claro);
+    border-color: var(--color-primario);
+}
+
+.campo .ayuda {
+    display: block;
+    font-size: .85rem;
+    color: var(--color-texto-suave);
+    margin-top: .25rem;
+}
+
+.campo .ayuda.disponible {
+    color: var(--color-exito);
+}
+
+.campo .ayuda.no-disponible {
+    color: var(--color-error);
+}
+
+.campo .error-campo {
+    display: block;
+    font-size: .85rem;
+    color: var(--color-error);
+    margin-top: .25rem;
+}
+
+.campo-check {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    margin-bottom: 1rem;
+}
+
+.campo-check label {
+    font-weight: 400;
+    margin: 0;
+}
+
+fieldset {
+    border: 1px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1rem 1.2rem;
+    margin: 0 0 1.2rem;
+}
+
+legend {
+    font-weight: 600;
+    padding: 0 .4rem;
+}
+
+/* --------------------------------------------------------------------------
+   5. Botones
+   -------------------------------------------------------------------------- */
+.boton {
+    display: inline-block;
+    padding: .6rem 1.3rem;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background-color: var(--color-primario);
+    color: #fff;
+    font-size: 1rem;
+    font-family: inherit;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color .15s ease;
+}
+
+.boton:hover {
+    background-color: var(--color-primario-oscuro);
+    color: #fff;
+}
+
+.boton-secundario {
+    background-color: #fff;
+    color: var(--color-primario);
+    border-color: var(--color-primario);
+}
+
+.boton-secundario:hover {
+    background-color: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
+}
+
+.boton-peligro {
+    background-color: var(--color-error);
+}
+
+.boton-peligro:hover {
+    background-color #8a2020;
+    color: #fff;
+}
+
+.boton:disabled,
+.boton[disabled] {
+    opacity: .55;
+    cursor: not-allowed;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .7rem;
+    align-items: center;
+    margin-top: 1rem;
+}
+
+/* --------------------------------------------------------------------------
+   6. Avisos (mensajes de error y de éxito)
+   -------------------------------------------------------------------------- */
+.aviso {
+    padding: .8rem 1rem;
+    border-radius: var(--radio);
+    border-left: 5px solid;
+    margin-bottom: 1.2rem;
+}
+
+.aviso-exito {
+    background-color: var(--color-exito-fondo);
+    border-color: var(--color-exito);
+    color: var(--color-exito);
+}
+
+.aviso-error {
+    background-color: var(--color-error-fondo);
+    border-color: var(--color-error);
+    color: var(--color-error);
+}
+
+.aviso-info {
+    background-color: var(--color-info-fondo);
+    border-color: var(--color-info);
+    color: var(--color-info);
+}
+
+/* Etiqueta pequeña de estado (por ejemplo "En curso" o "Interrumpida"). */
+.etiqueta-estado {
+    display: inline-block;
+    padding: .2rem .7rem;
+    border-radius: 999px;
+    font-size: .85rem;
+    white-space: nowrap;
+    background-color: var(--color-primario-claro);
+    border: 1px solid #bcd6e6;
+    color: var(--color-primario-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   7. Tablas
+   -------------------------------------------------------------------------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: var(--color-fondo-tarjeta);
+}
+
+th, td {
+    text-align: left;
+    padding: .6rem .7rem;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+th {
+    background-color: var(--color-primario-claro);
+    color: var(--color-primario-oscuro);
+    font-size: .95rem;
+}
+
+tr.fila-actual {
+    background-color: #fff6d9;
+    font-weight: 600;
+}
+
+.tabla-envoltura {
+    overflow-x: auto;
+}
+
+/* --------------------------------------------------------------------------
+   8. Listas
+   -------------------------------------------------------------------------- */
+.lista-limpia {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lista-pistas {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lista-pistas li {
+    background-color: var(--color-primario-claro);
+    border-left: 4px solid var(--color-primario);
+    border-radius: 6px;
+    padding: .6rem .8rem;
+    margin-bottom: .5rem;
+}
+
+.lista-numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .4rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.lista-numeros li {
+    background-color: #eef1f4;
+    border: 1px solid var(--color-borde);
+    border-radius: 6px;
+    padding: .2rem .55rem;
+    font-size: .9rem;
+}
+
+/* --------------------------------------------------------------------------
+   9. Piezas de la pantalla de juego
+   -------------------------------------------------------------------------- */
+.dato-partida {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.dato-partida .dato {
+    flex: 1 1 120px;
+    background-color: var(--color-primario-claro);
+    border-radius: var(--radio);
+    padding: .7rem .9rem;
+    text-align: center;
+}
+
+.dato-partida .dato .valor {
+    display: block;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primario-oscuro);
+}
+
+.dato-partida .dato .etiqueta {
+    font-size: .85rem;
+    color: var(--color-texto-suave);
+}
+
+.marcador {
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.marcador.acierto {
+    color: var(--color-exito);
+}
+
+.marcador.fallo {
+    color: var(--color-error);
+}
+
+.pista {
+    margin-bottom: .6rem;
+}
+
+.pista .pista-titulo {
+    font-weight: 600;
+    color: var(--color-primario-oscuro);
+}
+
+/* --------------------------------------------------------------------------
+   10. Tarjetas de niveles (nueva partida)
+   -------------------------------------------------------------------------- */
+.nivel {
+    display: block;
+    border: 2px solid var(--color-borde);
+    border-radius: var(--radio);
+    padding: 1.1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .15s ease, background-color .15s ease;
+    margin: 0;
+}
+
+.nivel:hover {
+    border-color: var(--color-primario);
+    background-color: var(--color-primario-claro);
+}
+
+.nivel input[type="radio"] {
+    margin-right: .4rem;
+}
+
+.nivel .rango {
+    display: block;
+    color: var(--color-texto-suave);
+    font-size: .9rem;
+}
+
+/* --------------------------------------------------------------------------
+   11. Utilidades
+   -------------------------------------------------------------------------- */
+.centrado {
+    text-align: center;
+}
+
+.ancho-limitado {
+    max-width: 520px;
+    margin: 0 auto;
+}
+
+.sin-dato {
+    color: var(--color-texto-suave);
+    font-style: italic;
+}
+
+.oculto {
+    display: none;
+}
