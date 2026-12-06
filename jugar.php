@@ -25,6 +25,20 @@ if (in_array($partida->getEstado(), [Partida::ESTADO_FINALIZADA, Partida::ESTADO
     redirigir('resultado.php?partida=' . $idPartida);
 }
 
+// Solo puede haber una partida en curso por jugador: no se retoma una
+// interrumpida si ya hay otra en curso.
+if ($partida->getEstado() === Partida::ESTADO_INTERRUMPIDA) {
+    $otraEnCurso = Partida::enCursoPorUsuario($idUsuario);
+
+    if ($otraEnCurso !== null) {
+        guardarMensaje(
+            'info',
+            'Ya tenés una partida en curso. Concluila o interrumpila antes de retomar esta.'
+        );
+        redirigir('inicio.php');
+    }
+}
+
 // Prepara la partida: si estaba interrumpida la retoma y ajusta el reloj.
 $partida->prepararParaJugar();
 
