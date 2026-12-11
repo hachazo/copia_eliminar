@@ -13,8 +13,7 @@ Lenguajes** — UNPSJB, Facultad de Ingeniería. Alumno: **Williams**.
 ## Requisitos para ejecutarla
 
 - **XAMPP** (Apache + PHP 8.1 o superior + MariaDB/MySQL).
-- La extensión **`mysqli`** de PHP habilitada (viene activada por defecto en
-  XAMPP).
+- La extensión **`mysqli`** de PHP habilitada.
 - No hace falta instalar nada más: no se usan frameworks ni Composer.
 
 ---
@@ -48,7 +47,7 @@ Importá el script `sql/adivine_williams.sql`:
   ```
 
 El script crea la base `adivine_williams` con las tablas `paises`, `usuarios`,
-`partidas` e `intentos`, y carga el catálogo de 195 países.
+`partidas` e `intentos`, y carga el catálogo de 12 países.
 
 ### 4. Abrir la aplicación
 
@@ -57,11 +56,6 @@ Entrá en:
 ```
 http://localhost/adivine/
 ```
-
-> **Si no te abre:** es probable que otro programa esté usando el puerto 80
-> (por ejemplo, VMware). En ese caso entrá por `http://localhost:8082/adivine/`,
-> que es el puerto que escucha tu Apache. Si cambiaste el puerto, actualizá la
-> constante `RUTA_BASE` de `config/config.php`.
 
 ### 5. Registrarse y jugar
 
