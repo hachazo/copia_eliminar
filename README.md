@@ -103,24 +103,8 @@ adivine/
 ├── config/config.php      Datos de conexión, ruta y zona horaria
 ├── css/estilos.css        Hoja de estilos propia
 ├── js/                    registro.js, juego.js, inicio.js
-├── sql/adivine_williams.sql
-├── docs/                  PLAN, ambiguedades, paginas, manual_usuario,
-│                          resumen_actividades, enunciado
-└── AGENTS.md              Contexto y reglas del proyecto
+└── sql/adivine_williams.sql
 ```
-
----
-
-## Documentación
-
-| Documento | Contenido |
-|---|---|
-| `docs/PLAN.md` | Plan de desarrollo aprobado: arquitectura, modelo de datos y mapa requisito → implementación. |
-| `docs/ambiguedades.md` | Las 14 ambigüedades del enunciado y cómo se resolvieron. |
-| `docs/paginas.md` | Lista de páginas, endpoints AJAX y clases, con su función. |
-| `docs/manual_usuario.md` | Manual de usuario con la lista de las 18 capturas a sacar. |
-| `docs/resumen_actividades.md` | Resumen del trabajo realizado etapa por etapa. |
-| `docs/enunciado.md` | Transcripción del enunciado oficial. |
 
 ---
 
